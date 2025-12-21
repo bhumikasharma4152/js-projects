@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call Notes</title>
+
+  <!-- Tailwind (only for spacing / helpers) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <main class="container" id="cardView">
+
+    <!-- LEFT CONTROLS -->
+    <div class="controls">
+      <button class="ctrl-btn" id="addBtn">+</button>
+      <button class="ctrl-btn" id="prevbtn">↑</button>
+      <button class="ctrl-btn" id="nextbtn">↓</button>
+    </div>
+
+    <!-- CARD STACK -->
+    <div class="cards">
+      <!-- Cards will be injected by JS -->
+    </div>
+
+    <!-- CATEGORY DOTS -->
+    <div class="filters">
+      <span class="dot black" data-filter="all"></span>
+      <span class="dot red" data-filter="emergency"></span>
+      <span class="dot orange" data-filter="important"></span>
+      <span class="dot purple" data-filter="urgent"></span>
+      <span class="dot green" data-filter="norush"></span>
+    </div>
+
+
+  </main>
+
+  <!-- ================= FORM VIEW (HIDDEN) ================= -->
+  <section id="formView" class="form-view hidden">
+
+    <form class="note-form" autocomplete="off">
+      <h2>Create New Note</h2>
+
+      <input type="url" id="image" placeholder="Image URL" required />
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="text" id="town" placeholder="Home Town" required />
+      <input type="tel" id="phone" placeholder="Phone Number" maxlength="10" required/>
+
+      <!-- CATEGORY -->
+      <div class="category-group">
+      
+        <div class="category-item emergency1">
+          <input type="radio" name="category" id="emergency" value="emergency">
+          <label for="emergency">Emergency</label>
+        </div>
+      
+        <div class="category-item important1">
+          <input type="radio" name="category" id="important" value="important">
+          <label for="important">Important</label>
+        </div>
+      
+        <div class="category-item urgent1">
+          <input type="radio" name="category" id="urgent" value="urgent">
+          <label for="urgent">Urgent</label>
+        </div>
+      
+        <div class="category-item norush1">
+          <input type="radio" name="category" id="norush" value="norush">
+          <label for="norush">No Rush</label>
+        </div>
+      
+      </div>
+
+
+
+
+      <button type="submit" class="create-btn">Create Note</button>
+      <button type="button" class="close-btn" id="closeForm">Close</button>
+    </form>
+
+  </section>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
